@@ -1,5 +1,9 @@
 # from functions import get_names, write_names, obj3...
 import functions
+import time
+
+today_time = time.strftime("%b %d, %Y %H:%M:%S")
+print(today_time)
 
 while True:
     user_action = input("Type add, show, edit, eliminate or exit: ")
