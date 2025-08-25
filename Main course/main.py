@@ -1,8 +1,17 @@
-user_name = "insert name:"
-
-names = []
+names = ['a', 'b', 'c']
 
 while True:
-    name = input(user_name)
-    names.append(name.capitalize())
-    print(names)
+    user_action = input("Type add, show or exit: ")
+    user_action = user_action.strip()
+
+    match user_action:
+        case 'add':
+            name = input("Add a name: ")
+            names.append(name.capitalize())
+        case 'show':
+            for item in names:
+                print(item)
+        case 'exit':
+            break
+
+print('logged out.')
