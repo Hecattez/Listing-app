@@ -1,3 +1,9 @@
+def get_names():
+    with open('names.txt', 'r') as file_local:
+        names_local = file_local.readlines()
+    return names_local
+
+
 while True:
     user_action = input("Type add, show, edit, eliminate or exit: ")
     user_action = user_action.strip()
@@ -5,8 +11,7 @@ while True:
     if user_action.startswith("add"):
         name = user_action[4:]
 
-        with open('names.txt', 'r') as file:
-            names = file.readlines()
+        names = get_names()
 
         names.append(name.capitalize() + '\n')
 
@@ -14,8 +19,7 @@ while True:
             file.writelines(names)
 
     elif user_action.startswith("show"):
-        with open('names.txt', 'r') as file:
-            names = file.readlines()
+        names = get_names()
 
         # new_names = [item.strip('\n') for item in names] >>> list_comprehension
 
@@ -29,8 +33,7 @@ while True:
             print(number)
             number = number - 1
 
-            with open('names.txt', 'r') as file:
-                names = file.readlines()
+            names = get_names()
 
             new_name = input('Enter new name: ')
             names[number] = new_name.capitalize() + '\n'
@@ -45,8 +48,7 @@ while True:
         try:
             number = int(input('Input a number of the eliminated: '))
 
-            with open('names.txt', 'r') as file:
-                names = file.readlines()
+            names = get_names()
 
             index = number - 1
             eliminated_name = names[index].strip('\n')
